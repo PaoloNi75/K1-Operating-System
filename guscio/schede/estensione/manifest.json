@@ -1,0 +1,9 @@
+{
+  "manifest_version": 3,
+  "name": "K1 Schede",
+  "version": "0.2",
+  "description": "Dice al Guscio di K1 quali schede sono aperte e porta davanti quella scelta. Tutto resta sul computer.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAqexMSJhQzHKQh1pP9Kjbjn9bpugO+YJ8btVo6P/CmQrOyG8WsDMBEPG5//2luiyfjDsRLSFJwuiqbigfgLBkg8cVXAX9IbND1VEQZAS54a+fVI4H0Tujd+GYHbELnU9hcywkrKKyLFneUw+lI4xL/ynzkbpKsT0sxMc3YAfH0uCcs3vljrP+Q+12Qvb4puh8F3Yc/AAZ4qArBQVlN0XEOww41YVksgtNvU9OtWoSKUqCZYq3aN3QXeV42DVIrRDvprHdkioCnBUo3bSVe9CVYLbla3PY4UXVu1YpJGSFwB/ORtp+LuyYj0tHzorTQ52lGDY/s5TnZTAS0R9sm+S+bQIDAQAB",
+  "permissions": ["tabs", "nativeMessaging"],
+  "background": { "service_worker": "sfondo.js" }
+}

@@ -1,0 +1,18 @@
+#!/bin/sh
+# K1 — tasti Fn di volume e luminosità: cambia il livello e lo mostra con un avviso (mako).
+# Uso: k1-tasti volume-su | volume-giu | muto | luce-su | luce-giu
+case "$1" in
+  volume-su)  wpctl set-mute @DEFAULT_AUDIO_SINK@ 0; wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+ ;;
+  volume-giu) wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%- ;;
+  muto)       wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle ;;
+  luce-su)    brightnessctl -q set +10% ;;
+  luce-giu)   brightnessctl -q -n 5% set 10%- ;;
+  *) exit 1 ;;
+esac
+case "$1" in
+  luce-*) v=$(brightnessctl -m | cut -d, -f4 | tr -d %); testo="Luminosità $v%" ;;
+  *) r=$(wpctl get-volume @DEFAULT_AUDIO_SINK@)
+     v=$(echo "$r" | LC_ALL=C awk '{printf "%d", $2*100+0.5}')
+     case "$r" in *MUTED*) testo="Volume: muto" ;; *) testo="Volume $v%" ;; esac ;;
+esac
+notify-send -t 1200 -h string:x-canonical-private-synchronous:k1-tasti -h int:value:"$v" "$testo"

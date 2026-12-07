@@ -1,0 +1,16 @@
+# K1 — cosa parte con la sessione grafica (labwc lo esegue con sh)
+mkdir -p "$HOME/.local/state/k1"
+dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP >/dev/null 2>&1
+swaybg -c '#0e1116' >/dev/null 2>&1 &
+# Avvisi sopra a tutto (anche sopra il Guscio a schermo intero), in alto al centro
+mako --layer overlay --anchor top-center --font 'Noto Sans 12' --background-color '#1b2230e6' --border-color '#d4a84b' --border-radius 8 --progress-color 'over #d4a84b88' --default-timeout 5000 >/dev/null 2>&1 &
+/opt/k1/bin/k1-primo-avvio >"$HOME/.local/state/k1/primo-avvio.log" 2>&1 &
+# Il Guscio: se cade per errore si riapre (al massimo 5 volte di fila);
+# se lo chiudi tu (Ctrl+Q, uscita pulita) resta chiuso (tasto Super lo riapre).
+(
+  n=0
+  while [ $n -lt 5 ]; do
+    python3 /opt/k1/guscio/guscio.py >"$HOME/.local/state/k1/guscio.log" 2>&1 && break
+    n=$((n + 1)); sleep 2
+  done
+) &

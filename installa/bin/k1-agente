@@ -1,0 +1,30 @@
+#!/bin/sh
+# K1 — apre nel terminale l'agente predefinito (Ctrl+Alt+K, menu, pulsante del Guscio).
+# Gli agenti li crea chi usa K1, nella Squadra del Guscio: stanno in ~/.config/k1/agenti.json.
+# Senza agenti: se c'è la CLI di Claude Code o di Codex apre quella, se no spiega cosa fare.
+cmd=$(python3 - <<'PY'
+import os, shlex, sys
+sys.path.insert(0, "/opt/k1/guscio")
+try:
+    import agenti
+    chiave = agenti.predefinito()
+    a = agenti.di(chiave) if chiave else None
+except Exception:
+    a = None
+if a:
+    prog = a.get("lanciatore") or {"claude": "claude", "codex": "codex", "pi": "pi"}.get(a.get("motore"), "")
+    cartella = os.path.expanduser(a.get("cartella") or "~")
+    if prog:
+        print(shlex.quote(cartella), shlex.quote(prog), shlex.quote(a.get("nome") or chiave))
+PY
+)
+if [ -n "$cmd" ]; then
+    eval "set -- $cmd"
+    exec foot --maximized --title="K1 · $3" --working-directory="$1" "$2"
+fi
+for prog in claude codex; do
+    if command -v "$prog" >/dev/null 2>&1; then
+        exec foot --maximized --title="K1 · $prog" --working-directory="$HOME" "$prog"
+    fi
+done
+notify-send -t 15000 "Nessun agente" "Installa la CLI del tuo agente (per esempio Claude Code o Codex) dal sito ufficiale, poi crealo nella Squadra del Guscio."

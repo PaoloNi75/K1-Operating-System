@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- K1 — menu del clic destro sullo sfondo -->
+<openbox_menu>
+  <menu id="root-menu" label="K1">
+    <item label="Guscio K1"><action name="Execute" command="sh -c 'wlrctl toplevel focus app_id:it.k1.guscio || python3 /opt/k1/guscio/guscio.py'" /></item>
+    <item label="Agente"><action name="Execute" command="sh -c '/opt/k1/bin/k1-agente'" /></item>
+    <item label="Firefox"><action name="Execute" command="firefox-esr" /></item>
+    <item label="Terminale"><action name="Execute" command="foot" /></item>
+    <separator />
+    <item label="Riavvia"><action name="Execute" command="systemctl reboot" /></item>
+    <item label="Spegni"><action name="Execute" command="systemctl poweroff" /></item>
+  </menu>
+</openbox_menu>

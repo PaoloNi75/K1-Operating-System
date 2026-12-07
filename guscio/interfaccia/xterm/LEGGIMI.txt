@@ -1,0 +1,1 @@
+xterm.js 6.0.0 e @xterm/addon-fit 0.11.0 (licenza MIT, vedi LICENSE-xterm), scaricati con npm pack il 19/11/2026 per il terminale della Squadra. Solo locali: niente internet.

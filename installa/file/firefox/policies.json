@@ -1,0 +1,17 @@
+{
+  "policies": {
+    "DisableTelemetry": true,
+    "DisableFirefoxStudies": true,
+    "DisablePocket": true,
+    "DontCheckDefaultBrowser": true,
+    "OverrideFirstRunPage": "",
+    "OverridePostUpdatePage": "",
+    "RequestedLocales": ["it"],
+    "ExtensionSettings": {
+      "k1-schede@k1.local": {
+        "installation_mode": "force_installed",
+        "install_url": "file:///usr/lib/k1/k1-schede.xpi"
+      }
+    }
+  }
+}

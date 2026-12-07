@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Leggi testo (K1)
+Comment=Mostra un file di testo nel terminale: frecce per scorrere, q per chiudere
+Exec=foot --title=Testo less -- %f
+MimeType=text/plain;text/markdown;text/csv;text/x-log;
+NoDisplay=true
+Terminal=false

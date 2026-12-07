@@ -1,0 +1,7 @@
+#!/bin/sh
+# K1 — al primo avvio della sessione K1 saluta e spiega da dove si comincia.
+STATO="$HOME/.local/state/k1"; mkdir -p "$STATO"
+[ -f "$STATO/primo-avvio-fatto" ] && exit 0
+sleep 4
+notify-send -t 20000 "Benvenuto in K1" "Il Guscio è la tua scrivania. Per lavorare con un agente: installa la sua CLI dal sito ufficiale, poi crealo nella Squadra. Ctrl+Alt+K lo apre nel terminale."
+touch "$STATO/primo-avvio-fatto"
