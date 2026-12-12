@@ -1,5 +1,7 @@
 # K1
 
+<p align="center"><img src="docs/immagini/k1-copertina.png" alt="A human hand and a hand made of golden light reach toward each other, with the K1 logo above the spark where they meet" width="100%"></p>
+
 **You don't switch on a computer. You switch on your agent.**
 
 K1 is a light, free operating environment built around one simple idea: the heart of your PC shouldn't be windows, icons and menus, but **AI agents that work with you, learn with you and grow with you, for a lifetime.**
